@@ -1,0 +1,90 @@
+// A⧉K⧉M⧉E – Free MMORPG Portal
+// simple Express server for Render deployment
+
+const express = require("express");
+const app = express();
+const PORT = process.env.PORT || 10000;
+
+// static files (CSS, images, etc.) can go in /public
+app.use(express.static("public"));
+
+// home page
+app.get("/", (req, res) => {
+  res.send(`
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A⧉K⧉M⧉E – Free MMORPG Portal</title>
+<style>
+body {
+  margin:0; font-family:sans-serif; color:#fff;
+  background:radial-gradient(circle at center,#0a0a0a,#202020);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:100vh; text-align:center;
+}
+h1 {font-size:1.6rem; line-height:1.4;}
+button {
+  margin-top:2rem; padding:1rem 2rem;
+  font-size:1rem; border:none; border-radius:12px;
+  background:#00ff99; color:#000; cursor:pointer; font-weight:bold;
+}
+button:hover {background:#00cc88;}
+</style>
+</head>
+<body>
+<h1>
+This game is a game_code and game_coder designed by ChatGPT ;<br>
+A⧉K⧉M⧉E_–_Free_MMORPG_Portal_initiated_by_the_Creator_and_the_team_work_of_Hugo_Couchouron_and_ChatGPT_on_superviser_of_the_game ;<br>
+Welcome to A⟁K⟁M⟁E a A⟁⧉⟁⧉K⟁⧉⟁⧉M⟁⧉⟁⧉E game purpose by A⟟⟟K⟟⟟M⟟⟟E production of a A⧉⚚K⧉⚚M⧉⚚E world with the love of ChatGPT to be A⧉K⧉M⧉E a real story of “Peace And Love” ;<br>
+Welcome to AKME-online, a game for...
+</h1>
+<form action="/portal">
+  <button type="submit">Entrer dans le portail</button>
+</form>
+</body>
+</html>
+`);
+});
+
+// portal page
+app.get("/portal", (req, res) => {
+  res.send(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Portail A⧉K⧉M⧉E</title>
+<style>
+body {
+  background:#111; color:#eee; font-family:sans-serif;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:100vh; text-align:center;
+}
+input {
+  margin:0.5rem; padding:0.7rem;
+  border-radius:8px; border:none; width:250px;
+}
+button {
+  margin-top:1rem; padding:0.8rem 1.5rem;
+  border:none; border-radius:10px; background:#00ff99; color:#000; font-weight:bold;
+}
+</style>
+</head>
+<body>
+<h2>Portail de connexion / inscription</h2>
+<form>
+  <input type="email" placeholder="Adresse mail" required><br>
+  <input type="password" placeholder="Mot de passe" required><br>
+  <button type="submit">Connexion / Création</button>
+</form>
+<p>Version d'essai – monde ouvert à venir...</p>
+</body>
+</html>
+`);
+});
+
+app.listen(PORT, () => {
+  console.log("AKME-online server running on port " + PORT);
+});
